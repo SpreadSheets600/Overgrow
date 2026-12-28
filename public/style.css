@@ -83,6 +83,17 @@ body.see-through {
   opacity: 0.6;
   pointer-events: none;
 }
+.hint::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.2em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
 .dock {
   position: fixed;

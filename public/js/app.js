@@ -143,7 +143,6 @@ const sync = () => {
   $('flower-pick').value = settings.flower ?? scene().colors[0]
   $('letter-pick').value = settings.letter ?? scene().letter
   $('bg-pick').value = background() ?? scene().bg
-  $('hint').hidden = input.value.length > 0
 }
 
 // ---- typing
@@ -231,4 +230,7 @@ theme()
 sync()
 await loadFont(settings.font)
 garden.set({ ...settings }, true)
-if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true })
+// the hint stays until the first keystroke, since the page opens with a word already there
+const fine = matchMedia('(pointer: fine)').matches
+$('hint').textContent = fine ? 'Start typing a name' : 'Tap to type a name'
+if (fine) input.focus({ preventScroll: true })
